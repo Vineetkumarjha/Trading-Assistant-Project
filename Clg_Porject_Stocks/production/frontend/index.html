@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>NIFTY Research Desk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<link rel="stylesheet" href="css/styles.css"></head><body>
+<header class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">Menu</button><div class="brand"><i></i>NIFTY Research Desk</div><span class="sp"></span>
+<span class="pill hd sync"><span class="sd-dot" id="nd"></span><span id="nsync">Checking data…</span></span><span class="pill hd">Research and learning only</span><button class="pill" id="th">Theme</button></header>
+<div class="shell"><aside class="sd" id="sd"><h6>Analysis</h6>
+<a href="#ranking">Stock Ranking</a><a href="#regime">Regime Detection</a><a href="#forecast">Price Forecast</a>
+<h6>Not built yet</h6><span class="off">Backtesting</span><span class="off">Risk engine</span><span class="off">News and filings Q&amp;A</span>
+<div class="mini" id="sdreg"><small>Market regime today</small><b id="sdr">Loading…</b><small id="sdb"></small></div>
+<div class="mini"><small>Daily data sync</small><b class="sync"><span class="sd-dot" id="sdd"></span><span id="sds">Checking…</span></b><small id="sdn"></small><button class="btn" id="sdbtn">Sync now</button></div></aside>
+<main>
+<section id="ranking"><h1>Stock Ranking</h1><p class="sub">All stocks with enough history, ordered by a daily score, with the risk (expected volatility) beside each one.</p>
+<div class="g2"><div class="panel"><div class="bar"><input id="q" placeholder="Search symbol or company" aria-label="Search"><select id="sec" aria-label="Sector"></select>
+<div class="seg" role="group" aria-label="Horizon"><button data-h="5" aria-pressed="true">5-day</button><button data-h="20" aria-pressed="false">20-day</button></div></div>
+<div class="tw"><table class="rk"><thead><tr><th>#</th><th>Stock</th><th>Last close</th><th>Last 60 days</th><th>Rank score</th><th>Exp. return</th><th>Exp. daily vol</th></tr></thead><tbody id="tb"><tr><td colspan="7" class="mut">Loading…</td></tr></tbody></table></div>
+<small id="rnote"></small></div>
+<aside class="panel" id="det" aria-live="polite"></aside></div></section>
+
+<section id="regime" class="hide"><h1>Regime Detection</h1><p class="sub">K-Means groups every trading day into one of four market states, and the same four states are applied to each stock, so you can see which stocks are bullish, bearish, sideways or in a volatile pullback.</p>
+<div id="rbody"><div class="panel mut">Loading…</div></div></section>
+
+<section id="forecast" class="hide"><h1>Price Forecast</h1><p class="sub">A two-layer LSTM reads the last 30 trading days and predicts the next day’s open, high, low, close and volume.</p>
+<div class="bar"><label for="fs">Stock</label><select id="fs"></select></div><div id="fc"><div class="panel mut">Loading…</div></div></section>
+</main></div>
+<footer><div class="fg"><div><b>NIFTY Research Desk</b>AI-Powered Algorithmic Trading Assistant, State Institute of Engineering and Technology, Nilokheri, under Ms. Aarti Chahal.</div><div><b>Disclaimer</b>For research and learning only. Not a SEBI-registered advisory product and not a trading bot.</div><div><b>Data and models</b>Daily prices from Yahoo Finance, refreshed every night at 00:00 IST. Regimes: K-Means, 4 clusters, for the market and for each stock. Forecast: LSTM, 30-day window.</div></div></footer>
+<script src="js/api.js"></script><script src="js/app.js"></script></body></html>

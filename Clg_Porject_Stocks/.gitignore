@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+production/backend/data/app.db
+production/backend/models/ranker.joblib
+production/backend/models/.lstm_global_resume.pt
+Stocks/BestParam_AllCompanies.pt
+Dataset/Index/
+.ipynb_checkpoints/

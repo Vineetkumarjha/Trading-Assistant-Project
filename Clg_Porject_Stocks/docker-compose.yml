@@ -1,0 +1,13 @@
+services:
+  nifty-research-desk:
+    build: .
+    ports: ["8000:8000"]
+    restart: unless-stopped
+    environment:
+      TZ_NAME: Asia/Kolkata
+      ADMIN_TOKEN: ""            # set a secret so only you can press "Sync now"
+    volumes:
+      - dataset:/app/Dataset                    # CSVs: updated by the nightly sync, kept across restarts
+      - appdata:/app/production/backend/data    # sync history (SQLite)
+      - models:/app/production/backend/models   # lstm_global.pt / ranker.joblib
+volumes: {dataset: {}, appdata: {}, models: {}}
